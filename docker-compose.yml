@@ -1,0 +1,15 @@
+services:
+  stats-api:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+
+  stats-mcp:
+    build: .
+    stdin_open: true
+    tty: true
+    env_file:
+      - .env
+    command: ["python", "-m", "src.server"]
